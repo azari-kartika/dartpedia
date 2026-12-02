@@ -1,8 +1,16 @@
 // import 'package:cli/cli.dart' as cli;
 
-import 'dart:io';
-import 'package:http/http.dart' as http;
+// import 'dart:io';
+// import 'package:http/http.dart' as http;
+import 'package:command_runner/command_runner.dart';
 
+// Declaring main as async lets it use await. Because runner.run() returns a Future, awaiting it makes main explicitly wait for the runner's completion, ensuring clear logic order and improving error propagation.
+void main(List<String> arguments) async {
+  var runner = CommandRunner(); // creates an instance of the CommandRunner class from your new command_runner package.
+  await runner.run(arguments); //calls the run method on the CommandRunner instance, passing in the command-line arguments.
+}
+
+/*
 // Nilai dari sebuah const nggak bisa diubah setelah nilainya ditentukan
 const version = '3.14.0';
 void main(List<String> arguments) {
@@ -81,3 +89,4 @@ Future<String> getWikipediaArticle(String articleTitle) async {
   // Return an error message if the request failed
   return 'Error: Failed to fetch article "$articleTitle". Status code: ${response.statusCode}';
 }
+*/
