@@ -4,11 +4,25 @@
 // import 'package:http/http.dart' as http;
 import 'package:command_runner/command_runner.dart';
 
+void main() {
+  final verboseOption = Option(
+    'verbose',
+    type:OptionType.flag,
+    abbr: 'v',
+    help: 'Display extra logging information.'
+  );
+
+  print('Defined option: ${verboseOption.name}');
+  print('Usage: ${verboseOption.usage}');
+}
+
+/*
 // Declaring main as async lets it use await. Because runner.run() returns a Future, awaiting it makes main explicitly wait for the runner's completion, ensuring clear logic order and improving error propagation.
 void main(List<String> arguments) async {
   var runner = CommandRunner(); // creates an instance of the CommandRunner class from your new command_runner package.
   await runner.run(arguments); //calls the run method on the CommandRunner instance, passing in the command-line arguments.
 }
+*/
 
 /*
 // Nilai dari sebuah const nggak bisa diubah setelah nilainya ditentukan
